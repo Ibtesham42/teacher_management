@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduAI Suite — Teacher Automation Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=Literata:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a18;
+    --ink-2: #3d3d38;
+    --ink-3: #7a7a72;
+    --paper: #f5f2eb;
+    --paper-2: #ede9e0;
+    --paper-3: #e4dfd3;
+    --accent: #c84b1f;
+    --accent-2: #e8611a;
+    --gold: #d4910a;
+    --green: #2a6e3f;
+    --blue: #1d5f8a;
+    --purple: #5c3d8f;
+    --border: rgba(26,26,24,0.12);
+    --border-2: rgba(26,26,24,0.22);
+    --radius: 6px;
+    --radius-lg: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Literata', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    border-bottom: 3px solid var(--accent);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo-dot { color: var(--accent-2); }
+  .header-status {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: rgba(245,242,235,0.5);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .status-dot {
+    width: 6px; height: 6px;
+    background: #4ade80;
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  /* LAYOUT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 3rem 0 2rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2.5rem;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    font-size: 1.05rem;
+    color: var(--ink-2);
+    max-width: 520px;
+    margin: 0 auto 1.5rem;
+    font-style: italic;
+  }
+  .hero-config {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--paper-2);
+    border: 1px solid var(--border-2);
+    border-radius: var(--radius);
+    padding: 8px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-3);
+  }
+  .hero-config a { color: var(--accent); text-decoration: underline; cursor: pointer; }
+
+  /* TOOL GRID */
+  .tools-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tools-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 2.5rem;
+  }
+  .tool-card {
+    background: var(--paper-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.1rem 1rem;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .tool-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--tool-color, var(--accent));
+    border-radius: 3px 0 0 3px;
+  }
+  .tool-card:hover {
+    background: var(--paper-3);
+    border-color: var(--border-2);
+    transform: translateY(-1px);
+  }
+  .tool-card.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .tool-card.active .tool-tag { color: rgba(245,242,235,0.5); }
+  .tool-icon {
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .tool-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    line-height: 1.3;
+    margin-bottom: 3px;
+  }
+  .tool-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.66rem;
+    color: var(--ink-3);
+    letter-spacing: 0.03em;
+  }
+
+  /* MAIN PANEL */
+  .main-panel {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  @media (max-width: 820px) { .main-panel { grid-template-columns: 1fr; } }
+
+  /* FORM SECTION */
+  .form-section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .form-header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1.1rem 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .form-header-icon { font-size: 1.2rem; }
+  .form-header-text {}
+  .form-header-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .form-header-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: rgba(245,242,235,0.5);
+    margin-top: 1px;
+  }
+  .form-body { padding: 1.4rem; }
+
+  .field-group { margin-bottom: 1.1rem; }
+  .field-label {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin-bottom: 5px;
+  }
+  .field-hint {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--paper);
+    border: 1px solid var(--border-2);
+    border-radius: var(--radius);
+    padding: 9px 11px;
+    font-family: 'Literata', serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s;
+    appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--ink);
+    background: white;
+  }
+  textarea { resize: vertical; min-height: 80px; }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237a7a72' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 30px;
+  }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* Tags Input */
+  .tags-input-wrap {
+    background: var(--paper);
+    border: 1px solid var(--border-2);
+    border-radius: var(--radius);
+    padding: 7px 9px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    cursor: text;
+    min-height: 42px;
+    transition: border-color 0.15s;
+  }
+  .tags-input-wrap:focus-within { border-color: var(--ink); background: white; }
+  .tag-item {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    padding: 3px 8px 3px 9px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .tag-remove { cursor: pointer; opacity: 0.6; font-size: 0.85rem; line-height: 1; }
+  .tag-remove:hover { opacity: 1; }
+  .tags-real-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: 'Literata', serif;
+    font-size: 0.88rem;
+    color: var(--ink);
+    min-width: 100px;
+    flex: 1;
+    padding: 2px 0;
+  }
+
+  /* Student rows */
+  .student-rows { display: flex; flex-direction: column; gap: 6px; }
+  .student-row {
+    display: grid;
+    grid-template-columns: 1fr 80px 80px 28px;
+    gap: 5px;
+    align-items: center;
+  }
+  .student-row input { font-size: 0.82rem; }
+  .del-btn {
+    width: 28px; height: 28px;
+    border: 1px solid var(--border-2);
+    background: transparent;
+    border-radius: var(--radius);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    color: var(--ink-3);
+    transition: all 0.15s;
+  }
+  .del-btn:hover { background: #fee2e2; border-color: #fca5a5; color: #dc2626; }
+  .add-row-btn {
+    background: transparent;
+    border: 1px dashed var(--border-2);
+    border-radius: var(--radius);
+    padding: 7px;
+    width: 100%;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--ink-3);
+    transition: all 0.15s;
+    margin-top: 4px;
+  }
+  .add-row-btn:hover { border-color: var(--ink); color: var(--ink); background: var(--paper-2); }
+
+  /* Submit Button */
+  .submit-btn {
+    width: 100%;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    padding: 12px 20px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 1.4rem;
+  }
+  .submit-btn:hover { background: var(--accent-2); transform: translateY(-1px); }
+  .submit-btn:active { transform: translateY(0); }
+  .submit-btn:disabled { background: var(--ink-3); cursor: not-allowed; transform: none; }
+  .submit-btn .btn-spinner {
+    width: 14px; height: 14px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: none;
+  }
+  .submit-btn.loading .btn-spinner { display: block; }
+  .submit-btn.loading .btn-text { opacity: 0.7; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* SIDEBAR */
+  .sidebar { display: flex; flex-direction: column; gap: 1rem; }
+
+  /* Config Card */
+  .config-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .config-card-header {
+    padding: 0.85rem 1.1rem;
+    background: var(--paper-2);
+    border-bottom: 1px solid var(--border);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .config-card-body { padding: 1rem 1.1rem; }
+  .config-field { margin-bottom: 0.85rem; }
+  .config-field:last-child { margin-bottom: 0; }
+  .config-field label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+  }
+  .config-test-btn {
+    width: 100%;
+    background: var(--paper-2);
+    border: 1px solid var(--border-2);
+    border-radius: var(--radius);
+    padding: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-top: 0.75rem;
+  }
+  .config-test-btn:hover { background: var(--paper-3); border-color: var(--ink); }
+
+  /* Result Card */
+  .result-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .result-header {
+    padding: 0.85rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .result-header-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .result-status {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+  .result-status.idle { background: var(--paper-2); color: var(--ink-3); }
+  .result-status.running { background: #fef3c7; color: #92400e; }
+  .result-status.done { background: #d1fae5; color: #065f46; }
+  .result-status.error { background: #fee2e2; color: #991b1b; }
+
+  .result-body {
+    padding: 1rem 1.1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 1.7;
+    color: var(--ink-2);
+    min-height: 80px;
+  }
+  .result-body .placeholder {
+    color: var(--ink-3);
+    font-style: italic;
+    font-family: 'Literata', serif;
+    font-size: 0.82rem;
+  }
+  .result-item {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .result-item:last-child { border-bottom: none; }
+  .result-item-icon { font-size: 0.9rem; flex-shrink: 0; margin-top: 1px; }
+  .result-item-text { flex: 1; }
+  .result-item-link {
+    color: var(--blue);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .result-item-link:hover { color: var(--accent); }
+
+  /* Info Card */
+  .info-card {
+    background: var(--paper-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.1rem;
+  }
+  .info-card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .info-list { list-style: none; }
+  .info-list li {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--ink-2);
+    padding: 3px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    line-height: 1.5;
+  }
+  .info-list li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+
+  /* TOAST */
+  .toast-container {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .toast {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    border-left: 3px solid var(--accent);
+    max-width: 280px;
+    animation: slideIn 0.2s ease;
+  }
+  .toast.success { border-left-color: #4ade80; }
+  .toast.error { border-left-color: #f87171; }
+  @keyframes slideIn { from { transform: translateX(20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+  /* Setup modal */
+  .modal-bg {
+    position: fixed; inset: 0;
+    background: rgba(26,26,24,0.7);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-bg.hidden { display: none; }
+  .modal {
+    background: white;
+    border-radius: var(--radius-lg);
+    max-width: 520px;
+    width: 100%;
+    overflow: hidden;
+  }
+  .modal-header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1.2rem 1.5rem;
+  }
+  .modal-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+  }
+  .modal-header p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: rgba(245,242,235,0.5);
+    margin-top: 3px;
+  }
+  .modal-body { padding: 1.5rem; }
+  .modal-body .field-group { margin-bottom: 1rem; }
+  .modal-step {
+    background: var(--paper-2);
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.85rem;
+    border-left: 3px solid var(--accent);
+  }
+  .modal-step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    margin-bottom: 3px;
+  }
+  .modal-step p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .modal-step code {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 0.68rem;
+  }
+  .modal-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid var(--border-2);
+    border-radius: var(--radius);
+    padding: 8px 16px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    cursor: pointer;
+    color: var(--ink-2);
+    transition: all 0.15s;
+  }
+  .btn-secondary:hover { background: var(--paper-2); }
+  .btn-primary {
+    background: var(--accent);
+    border: none;
+    border-radius: var(--radius);
+    padding: 8px 18px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    color: white;
+    transition: all 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent-2); }
+
+  /* LOG */
+  .log-wrap {
+    background: var(--ink);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: #a3e635;
+    line-height: 1.8;
+    max-height: 150px;
+    overflow-y: auto;
+    margin-top: 8px;
+  }
+  .log-line { opacity: 0.7; }
+  .log-line.active { opacity: 1; color: #4ade80; }
+  .log-line.error { color: #f87171; opacity: 1; }
+
+  /* WHATSAPP FORM */
+  .mcq-rows { display: flex; flex-direction: column; gap: 8px; }
+  .mcq-row {
+    background: var(--paper-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+  }
+  .mcq-row-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .mcq-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .mcq-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .mcq-q { grid-column: 1/-1; }
+
+  /* Animations */
+  .fade-in { animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">EduAI<span class="logo-dot">●</span>Suite</div>
+  <div class="header-status">
+    <span class="status-dot"></span>
+    <span id="headerStatus">Ready — configure below</span>
+  </div>
+</header>
+
+<div class="container">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">⚡ Powered by Groq AI + Google Workspace</div>
+    <h1>Teacher Automation<br><span>in Seconds</span></h1>
+    <p>Five AI-powered tools that turn minutes of work into 30 seconds. No coding needed to use.</p>
+    <div class="hero-config">
+      Script URL: <span id="scriptUrlDisplay" style="color:var(--ink-2);">Not configured</span>
+      &nbsp;·&nbsp;
+      <a onclick="openSetup()">⚙ Configure</a>
+    </div>
+  </div>
+
+  <!-- TOOL SELECTOR -->
+  <div class="tools-label">Choose a Tool</div>
+  <div class="tools-grid">
+    <div class="tool-card active" style="--tool-color:#c84b1f" onclick="switchTool(0,this)">
+      <span class="tool-icon">📄</span>
+      <div class="tool-name">Exam Paper Factory</div>
+      <div class="tool-tag">→ Google Doc</div>
+    </div>
+    <div class="tool-card" style="--tool-color:#d4910a" onclick="switchTool(1,this)">
+      <span class="tool-icon">📊</span>
+      <div class="tool-name">Report Card Writer</div>
+      <div class="tool-tag">→ PDF + Gmail</div>
+    </div>
+    <div class="tool-card" style="--tool-color:#2a6e3f" onclick="switchTool(2,this)">
+      <span class="tool-icon">✍️</span>
+      <div class="tool-name">Answer Evaluator</div>
+      <div class="tool-tag">→ Scored Sheet</div>
+    </div>
+    <div class="tool-card" style="--tool-color:#1d5f8a" onclick="switchTool(3,this)">
+      <span class="tool-icon">📅</span>
+      <div class="tool-name">Study Timetable</div>
+      <div class="tool-tag">→ Color Sheet</div>
+    </div>
+    <div class="tool-card" style="--tool-color:#5c3d8f" onclick="switchTool(4,this)">
+      <span class="tool-icon">💬</span>
+      <div class="tool-name">WhatsApp Quiz Bot</div>
+      <div class="tool-tag">→ Daily Quiz</div>
+    </div>
+  </div>
+
+  <!-- MAIN PANEL -->
+  <div class="main-panel">
+    <!-- FORM SECTION -->
+    <div id="formSection" class="form-section fade-in">
+      <!-- Injected per tool -->
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <!-- Config Card -->
+      <div class="config-card">
+        <div class="config-card-header">⚙ Connection</div>
+        <div class="config-card-body">
+          <div class="config-field">
+            <label>Google Script URL</label>
+            <input type="text" id="scriptUrl" placeholder="https://script.google.com/macros/s/..." oninput="saveConfig()">
+          </div>
+          <div class="config-field">
+            <label>Groq API Key</label>
+            <input type="text" id="groqKey" placeholder="gsk_..." oninput="saveConfig()">
+          </div>
+          <button class="config-test-btn" onclick="testConnection()">▶ Test Connection</button>
+        </div>
+      </div>
+
+      <!-- Result Card -->
+      <div class="result-card">
+        <div class="result-header">
+          <div class="result-header-title">Output</div>
+          <div class="result-status idle" id="resultStatus">Idle</div>
+        </div>
+        <div class="result-body" id="resultBody">
+          <div class="placeholder">Run a tool to see results here. Links to generated Google Docs, Sheets, and sent emails will appear.</div>
+        </div>
+        <div class="log-wrap" id="logWrap" style="display:none"></div>
+      </div>
+
+      <!-- Info Card -->
+      <div class="info-card" id="infoCard">
+        <!-- Injected per tool -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SETUP MODAL -->
+<div class="modal-bg hidden" id="setupModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>⚙ First-Time Setup</h2>
+      <p>Connect your Google Apps Script backend in 3 steps</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-step">
+        <div class="modal-step-title">Step 1 — Deploy the backend script</div>
+        <p>Open <code>script.google.com</code> → New Project → paste the <code>Code.gs</code> file → Deploy → Web App → Access: Anyone. Copy the URL.</p>
+      </div>
+      <div class="modal-step">
+        <div class="modal-step-title">Step 2 — Get a free Groq API key</div>
+        <p>Go to <code>console.groq.com</code> → Create API Key → copy it. It's free with generous limits (30 req/min).</p>
+      </div>
+      <div class="modal-step">
+        <div class="modal-step-title">Step 3 — Paste both here</div>
+        <p>Enter your Script URL and Groq API key in the Connection panel on the right. They're saved in your browser.</p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeSetup()">Close</button>
+      <button class="btn-primary" onclick="window.open('https://script.google.com','_blank')">Open Apps Script ↗</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ─── TOOL DEFINITIONS ───────────────────────────────────────────────────────
+const TOOLS = [
+  {
+    id: 'exam',
+    icon: '📄',
+    name: 'Exam Paper Factory',
+    sub: 'Generates MCQs + Short + Long answer questions',
+    color: '#c84b1f',
+    info: {
+      title: 'What it does',
+      items: [
+        'Calls Groq AI with your topic + level',
+        'Generates 10 MCQs, 5 short answers, 2 long answers',
+        'Auto-formats into a print-ready Google Doc',
+        'Returns a direct link — ready in ~30 seconds'
+      ]
+    },
+    render: () => `
+      <div class="field-group">
+        <label class="field-label">Subject / Topic</label>
+        <span class="field-hint">Be specific — e.g. "Photosynthesis in plants" not just "Science"</span>
+        <input type="text" id="f_topic" placeholder="e.g. The French Revolution, Quadratic Equations...">
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label">Class / Grade Level</label>
+          <select id="f_level">
+            <option>Grade 6</option><option>Grade 7</option><option>Grade 8</option>
+            <option>Grade 9</option><option>Grade 10</option><option selected>Grade 11</option>
+            <option>Grade 12</option><option>University</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Difficulty</label>
+          <select id="f_difficulty">
+            <option>Easy</option><option selected>Medium</option><option>Hard</option><option>Mixed</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label">No. of MCQs</label>
+          <input type="number" id="f_mcqs" value="10" min="5" max="30">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Short Answer Qs</label>
+          <input type="number" id="f_short" value="5" min="2" max="15">
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Additional Instructions (optional)</label>
+        <textarea id="f_instructions" placeholder="e.g. Include diagram-based questions, focus on causes and effects..."></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label">School Name (for header)</label>
+        <input type="text" id="f_school" placeholder="e.g. St. Mary's High School">
+      </div>
+    `,
+    getData: () => ({
+      action: 'examPaper',
+      topic: v('f_topic'), level: v('f_level'), difficulty: v('f_difficulty'),
+      numMCQ: v('f_mcqs'), numShort: v('f_short'),
+      instructions: v('f_instructions'), school: v('f_school')
+    }),
+    validate: () => { if (!v('f_topic')) return 'Please enter a topic'; return null; }
+  },
+  {
+    id: 'report',
+    icon: '📊',
+    name: 'Report Card Writer',
+    sub: 'Writes comments + emails parents PDFs',
+    color: '#d4910a',
+    info: {
+      title: 'What it does',
+      items: [
+        'AI writes personal teacher-style comments per student',
+        'Generates a PDF report card for each',
+        'Emails each card to the parent automatically',
+        'Logs results in a Google Sheet'
+      ]
+    },
+    render: () => `
+      <div class="field-group">
+        <label class="field-label">Class Name</label>
+        <input type="text" id="f_classname" placeholder="e.g. 10-A, Grade 9 Science">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Term / Exam Period</label>
+        <input type="text" id="f_term" placeholder="e.g. Term 2, Mid-Year 2025">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Subjects (comma separated)</label>
+        <div class="tags-input-wrap" onclick="this.querySelector('input').focus()">
+          <div id="tags_subjects" style="display:contents"></div>
+          <input class="tags-real-input" id="f_subjects_input" placeholder="Type subject + Enter" onkeydown="handleTagInput(event,'subjects')">
+        </div>
+        <input type="hidden" id="f_subjects" value="">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Student Data</label>
+        <span class="field-hint">Name · Marks per subject · Parent email</span>
+        <div class="student-rows" id="studentRows"></div>
+        <button class="add-row-btn" onclick="addStudentRow()">+ Add Student</button>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Teacher Name</label>
+        <input type="text" id="f_teacher" placeholder="e.g. Mrs. Sharma">
+      </div>
+    `,
+    getData: () => ({
+      action: 'reportCard',
+      className: v('f_classname'), term: v('f_term'),
+      subjects: v('f_subjects').split(',').filter(Boolean),
+      students: getStudentData(),
+      teacher: v('f_teacher')
+    }),
+    validate: () => {
+      if (!v('f_classname')) return 'Enter class name';
+      if (!v('f_subjects')) return 'Add at least one subject';
+      if (getStudentData().length === 0) return 'Add at least one student';
+      return null;
+    }
+  },
+  {
+    id: 'evaluator',
+    icon: '✍️',
+    name: 'Answer Sheet Evaluator',
+    sub: 'Evaluates subjective answers with scores + feedback',
+    color: '#2a6e3f',
+    info: {
+      title: 'What it does',
+      items: [
+        'You paste the question + student answer',
+        'Groq AI scores it out of 10 with written feedback',
+        'Results saved to your linked Google Sheet',
+        'Teacher gets a summary email with all scores'
+      ]
+    },
+    render: () => `
+      <div class="field-group">
+        <label class="field-label">Student Name</label>
+        <input type="text" id="f_student_name" placeholder="e.g. Aryan Mehta">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Question</label>
+        <textarea id="f_question" placeholder="Paste the exam question here..." style="min-height:70px"></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Student's Answer</label>
+        <textarea id="f_answer" placeholder="Paste the student's answer here..." style="min-height:120px"></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Model Answer / Key Points (optional)</label>
+        <textarea id="f_model" placeholder="Provide marking scheme or key points for more accurate scoring..." style="min-height:70px"></textarea>
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label">Max Marks</label>
+          <input type="number" id="f_maxmarks" value="10" min="1" max="100">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Subject</label>
+          <input type="text" id="f_eval_subject" placeholder="e.g. History">
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Teacher Email (for summary)</label>
+        <input type="email" id="f_teacher_email" placeholder="teacher@school.com">
+      </div>
+    `,
+    getData: () => ({
+      action: 'evaluateAnswer',
+      studentName: v('f_student_name'), question: v('f_question'),
+      answer: v('f_answer'), modelAnswer: v('f_model'),
+      maxMarks: v('f_maxmarks'), subject: v('f_eval_subject'),
+      teacherEmail: v('f_teacher_email')
+    }),
+    validate: () => {
+      if (!v('f_question')) return 'Paste the question';
+      if (!v('f_answer')) return 'Paste the student answer';
+      return null;
+    }
+  },
+  {
+    id: 'timetable',
+    icon: '📅',
+    name: 'Study Timetable Builder',
+    sub: 'Personalized color-coded day-by-day study plan',
+    color: '#1d5f8a',
+    info: {
+      title: 'What it does',
+      items: [
+        'AI plans day-by-day study sessions based on your inputs',
+        'Color-codes subjects across the schedule',
+        'Adds revision days + mock test days automatically',
+        'Writes the full plan to a Google Sheet'
+      ]
+    },
+    render: () => `
+      <div class="field-group">
+        <label class="field-label">Student Name</label>
+        <input type="text" id="f_st_name" placeholder="e.g. Priya Patel">
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label">Exam Start Date</label>
+          <input type="date" id="f_exam_date" style="font-family:'DM Mono',monospace;font-size:0.82rem">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Daily Hours Available</label>
+          <input type="number" id="f_daily_hours" value="4" min="1" max="12">
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Subjects to Cover</label>
+        <div class="tags-input-wrap" onclick="this.querySelector('input').focus()">
+          <div id="tags_subjects2" style="display:contents"></div>
+          <input class="tags-real-input" id="f_subjects2_input" placeholder="Type subject + Enter" onkeydown="handleTagInput(event,'subjects2')">
+        </div>
+        <input type="hidden" id="f_subjects2" value="">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Weak Areas / Subjects</label>
+        <div class="tags-input-wrap" onclick="this.querySelector('input').focus()">
+          <div id="tags_weak" style="display:contents"></div>
+          <input class="tags-real-input" id="f_weak_input" placeholder="Type topic + Enter" onkeydown="handleTagInput(event,'weak')">
+        </div>
+        <input type="hidden" id="f_weak" value="">
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label">Days Off Per Week</label>
+          <input type="number" id="f_days_off" value="1" min="0" max="3">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Mock Test Frequency</label>
+          <select id="f_mock_freq">
+            <option>Every week</option>
+            <option selected>Every 2 weeks</option>
+            <option>Every 3 days</option>
+            <option>No mock tests</option>
+          </select>
+        </div>
+      </div>
+    `,
+    getData: () => ({
+      action: 'studyTimetable',
+      studentName: v('f_st_name'), examDate: v('f_exam_date'),
+      dailyHours: v('f_daily_hours'),
+      subjects: v('f_subjects2').split(',').filter(Boolean),
+      weakAreas: v('f_weak').split(',').filter(Boolean),
+      daysOff: v('f_days_off'), mockFreq: v('f_mock_freq')
+    }),
+    validate: () => {
+      if (!v('f_exam_date')) return 'Select an exam date';
+      if (!v('f_subjects2')) return 'Add at least one subject';
+      return null;
+    }
+  },
+  {
+    id: 'whatsapp',
+    icon: '💬',
+    name: 'WhatsApp Quiz Bot',
+    sub: 'Auto-sends daily MCQs + tracks answers + leaderboard',
+    color: '#5c3d8f',
+    info: {
+      title: 'What it does',
+      items: [
+        'Add MCQs to a Google Sheet or let AI generate them',
+        'Auto-sends 1 question daily via WhatsApp Business API',
+        'Tracks who answered correctly',
+        'Posts a weekly leaderboard to the group'
+      ]
+    },
+    render: () => `
+      <div class="field-group">
+        <label class="field-label">Action</label>
+        <select id="f_wa_action" onchange="toggleWAAction()">
+          <option value="add">Add MCQs to Question Bank</option>
+          <option value="generate">AI-Generate MCQs from Topic</option>
+          <option value="send">Send Today's Quiz Now</option>
+          <option value="leaderboard">Post Weekly Leaderboard</option>
+        </select>
+      </div>
+      <div id="wa_add_fields">
+        <div class="field-group">
+          <label class="field-label">MCQ Questions</label>
+          <div class="mcq-rows" id="mcqRows"></div>
+          <button class="add-row-btn" onclick="addMCQRow()">+ Add Question</button>
+        </div>
+      </div>
+      <div id="wa_generate_fields" style="display:none">
+        <div class="field-group">
+          <label class="field-label">Topic</label>
+          <input type="text" id="f_wa_topic" placeholder="e.g. Indian History, Algebra...">
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Number of Qs</label>
+            <input type="number" id="f_wa_count" value="7" min="1" max="30">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Level</label>
+            <select id="f_wa_level">
+              <option>Easy</option><option selected>Medium</option><option>Hard</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="wa_send_fields" style="display:none">
+        <div class="field-group">
+          <label class="field-label">WhatsApp Group ID</label>
+          <input type="text" id="f_wa_group" placeholder="Group ID from WhatsApp Business API">
+        </div>
+        <div class="field-group">
+          <label class="field-label">WhatsApp Business Token</label>
+          <input type="text" id="f_wa_token" placeholder="Your WABA token">
+        </div>
+      </div>
+      <div id="wa_leader_fields" style="display:none">
+        <div class="field-group">
+          <label class="field-label">WhatsApp Group ID</label>
+          <input type="text" id="f_wa_group2" placeholder="Group ID">
+        </div>
+        <div class="field-group">
+          <label class="field-label">WhatsApp Business Token</label>
+          <input type="text" id="f_wa_token2" placeholder="Your WABA token">
+        </div>
+      </div>
+    `,
+    getData: () => {
+      const action = v('f_wa_action');
+      const base = { action: 'whatsappQuiz', subAction: action };
+      if (action === 'add') return { ...base, questions: getMCQData() };
+      if (action === 'generate') return { ...base, topic: v('f_wa_topic'), count: v('f_wa_count'), level: v('f_wa_level') };
+      if (action === 'send') return { ...base, groupId: v('f_wa_group'), token: v('f_wa_token') };
+      if (action === 'leaderboard') return { ...base, groupId: v('f_wa_group2'), token: v('f_wa_token2') };
+    },
+    validate: () => null
+  }
+];
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let currentTool = 0;
+let tagData = { subjects: [], subjects2: [], weak: [] };
+let studentCount = 0;
+let mcqCount = 0;
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+const v = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+const $ = id => document.getElementById(id);
+
+function saveConfig() {
+  localStorage.setItem('edu_scriptUrl', v('scriptUrl'));
+  localStorage.setItem('edu_groqKey', v('groqKey'));
+  $('scriptUrlDisplay').textContent = v('scriptUrl') ? v('scriptUrl').substring(0,40)+'…' : 'Not configured';
+}
+
+function loadConfig() {
+  const url = localStorage.getItem('edu_scriptUrl') || '';
+  const key = localStorage.getItem('edu_groqKey') || '';
+  $('scriptUrl').value = url;
+  $('groqKey').value = key;
+  $('scriptUrlDisplay').textContent = url ? url.substring(0,40)+'…' : 'Not configured';
+}
+
+// ─── TOOL SWITCHING ───────────────────────────────────────────────────────────
+function switchTool(idx, el) {
+  currentTool = idx;
+  document.querySelectorAll('.tool-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderTool();
+  resetResult();
+}
+
+function renderTool() {
+  const t = TOOLS[currentTool];
+  $('formSection').innerHTML = `
+    <div class="form-header">
+      <span class="form-header-icon">${t.icon}</span>
+      <div class="form-header-text">
+        <div class="form-header-title">${t.name}</div>
+        <div class="form-header-sub">${t.sub}</div>
+      </div>
+    </div>
+    <div class="form-body">
+      ${t.render()}
+      <button class="submit-btn" id="submitBtn" onclick="runTool()">
+        <span class="btn-spinner" id="btnSpinner"></span>
+        <span class="btn-text" id="btnText">▶ Run ${t.name}</span>
+      </button>
+    </div>
+  `;
+  $('formSection').classList.add('fade-in');
+
+  // Re-init dynamic components
+  tagData = { subjects: [], subjects2: [], weak: [] };
+  studentCount = 0; mcqCount = 0;
+  if (currentTool === 1) addStudentRow();
+  if (currentTool === 4) { addMCQRow(); }
+
+  // Info card
+  const info = t.info;
+  $('infoCard').innerHTML = `
+    <div class="info-card-title">ℹ ${info.title}</div>
+    <ul class="info-list">${info.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+  `;
+}
+
+// ─── TAGS ─────────────────────────────────────────────────────────────────────
+function handleTagInput(e, key) {
+  if (e.key === 'Enter' || e.key === ',') {
+    e.preventDefault();
+    const input = e.target;
+    const val = input.value.replace(',','').trim();
+    if (!val) return;
+    tagData[key].push(val);
+    const hiddenId = key === 'subjects2' ? 'f_subjects2' : key === 'weak' ? 'f_weak' : 'f_subjects';
+    $(hiddenId).value = tagData[key].join(',');
+    const container = $('tags_' + key);
+    const tag = document.createElement('span');
+    tag.className = 'tag-item';
+    tag.innerHTML = `${val} <span class="tag-remove" onclick="removeTag('${key}','${val}',this)">×</span>`;
+    container.appendChild(tag);
+    input.value = '';
+  }
+}
+
+function removeTag(key, val, el) {
+  tagData[key] = tagData[key].filter(t => t !== val);
+  const hiddenId = key === 'subjects2' ? 'f_subjects2' : key === 'weak' ? 'f_weak' : 'f_subjects';
+  $(hiddenId).value = tagData[key].join(',');
+  el.parentElement.remove();
+}
+
+// ─── STUDENT ROWS ─────────────────────────────────────────────────────────────
+function addStudentRow() {
+  studentCount++;
+  const subjects = tagData.subjects.length > 0 ? tagData.subjects : ['Sub1','Sub2','Sub3'];
+  const row = document.createElement('div');
+  row.className = 'student-row';
+  row.id = `student_${studentCount}`;
+  row.innerHTML = `
+    <input type="text" placeholder="Student Name" id="sname_${studentCount}">
+    <input type="text" placeholder="Marks (e.g. 85,70,90)" id="smarks_${studentCount}">
+    <input type="email" placeholder="Parent Email" id="semail_${studentCount}">
+    <button class="del-btn" onclick="this.parentElement.remove()">✕</button>
+  `;
+  $('studentRows').appendChild(row);
+}
+
+function getStudentData() {
+  const rows = document.querySelectorAll('[id^="sname_"]');
+  return Array.from(rows).map(el => {
+    const i = el.id.split('_')[1];
+    return { name: el.value, marks: $(`smarks_${i}`) ? $(`smarks_${i}`).value : '', email: $(`semail_${i}`) ? $(`semail_${i}`).value : '' };
+  }).filter(s => s.name);
+}
+
+// ─── MCQ ROWS ─────────────────────────────────────────────────────────────────
+function addMCQRow() {
+  mcqCount++;
+  const row = document.createElement('div');
+  row.className = 'mcq-row';
+  row.innerHTML = `
+    <div class="mcq-row-header">
+      <span class="mcq-num">Q${mcqCount}</span>
+      <button class="del-btn" style="width:22px;height:22px;font-size:0.75rem" onclick="this.closest('.mcq-row').remove()">✕</button>
+    </div>
+    <div class="mcq-fields">
+      <div class="mcq-q"><input type="text" placeholder="Question text" id="mq_${mcqCount}"></div>
+      <input type="text" placeholder="Option A" id="ma_${mcqCount}">
+      <input type="text" placeholder="Option B" id="mb_${mcqCount}">
+      <input type="text" placeholder="Option C" id="mc_${mcqCount}">
+      <input type="text" placeholder="Option D" id="md_${mcqCount}">
+      <select id="mans_${mcqCount}"><option>A</option><option>B</option><option>C</option><option>D</option></select>
+      <span></span>
+    </div>
+  `;
+  $('mcqRows').appendChild(row);
+}
+
+function getMCQData() {
+  const qs = document.querySelectorAll('[id^="mq_"]');
+  return Array.from(qs).map(el => {
+    const i = el.id.split('_')[1];
+    return {
+      question: el.value,
+      a: v(`ma_${i}`), b: v(`mb_${i}`), c: v(`mc_${i}`), d: v(`md_${i}`),
+      answer: v(`mans_${i}`)
+    };
+  }).filter(q => q.question);
+}
+
+// ─── WA TOGGLE ────────────────────────────────────────────────────────────────
+function toggleWAAction() {
+  const action = v('f_wa_action');
+  ['add','generate','send','leader'].forEach(k => {
+    const el = $(`wa_${k}_fields`);
+    if (el) el.style.display = (k === action) ? 'block' : 'none';
+  });
+}
+
+// ─── RESULT UI ────────────────────────────────────────────────────────────────
+function resetResult() {
+  $('resultBody').innerHTML = '<div class="placeholder">Run a tool to see results here.</div>';
+  $('resultStatus').className = 'result-status idle';
+  $('resultStatus').textContent = 'Idle';
+  $('logWrap').style.display = 'none';
+  $('logWrap').innerHTML = '';
+}
+
+function setStatus(s) {
+  const el = $('resultStatus');
+  el.className = 'result-status ' + s;
+  const labels = { idle:'Idle', running:'Running…', done:'Done ✓', error:'Error' };
+  el.textContent = labels[s] || s;
+}
+
+function addLog(msg, type = '') {
+  const wrap = $('logWrap');
+  wrap.style.display = 'block';
+  const line = document.createElement('div');
+  line.className = 'log-line ' + type;
+  line.textContent = '› ' + msg;
+  wrap.appendChild(line);
+  wrap.scrollTop = wrap.scrollHeight;
+}
+
+function showResult(data) {
+  const body = $('resultBody');
+  body.innerHTML = '';
+  if (data.docUrl) {
+    body.innerHTML += resultItem('📄', `<span>Exam paper created: <a class="result-item-link" href="${data.docUrl}" target="_blank">Open Google Doc ↗</a></span>`);
+  }
+  if (data.sheetUrl) {
+    body.innerHTML += resultItem('📊', `<span>Results sheet: <a class="result-item-link" href="${data.sheetUrl}" target="_blank">Open Google Sheet ↗</a></span>`);
+  }
+  if (data.emailsSent) {
+    body.innerHTML += resultItem('✉️', `${data.emailsSent} emails sent to parents`);
+  }
+  if (data.studentsProcessed) {
+    body.innerHTML += resultItem('✅', `${data.studentsProcessed} report cards generated`);
+  }
+  if (data.score !== undefined) {
+    body.innerHTML += resultItem('🎯', `Score: <strong>${data.score}/${data.maxMarks}</strong>`);
+    if (data.feedback) body.innerHTML += resultItem('💬', data.feedback);
+  }
+  if (data.timetableUrl) {
+    body.innerHTML += resultItem('📅', `<span>Study plan: <a class="result-item-link" href="${data.timetableUrl}" target="_blank">Open Timetable ↗</a></span>`);
+    if (data.totalDays) body.innerHTML += resultItem('📆', `${data.totalDays} days planned with ${data.mockTests} mock tests`);
+  }
+  if (data.questionsAdded) body.innerHTML += resultItem('💬', `${data.questionsAdded} questions added to bank`);
+  if (data.messageSent) body.innerHTML += resultItem('✅', `Quiz sent to WhatsApp group!`);
+  if (data.message) body.innerHTML += resultItem('ℹ️', data.message);
+  if (!body.innerHTML) body.innerHTML = '<div class="placeholder">Done! No links returned — check your Google Sheet.</div>';
+}
+
+function resultItem(icon, text) {
+  return `<div class="result-item"><span class="result-item-icon">${icon}</span><span class="result-item-text">${text}</span></div>`;
+}
+
+// ─── CORE FETCH via JSONP ─────────────────────────────────────────────────────
+// fetch() to GAS always fails: browsers block CORS on GAS redirect chains.
+// JSONP injects a <script src="GAS_URL?callback=fn"> — browsers allow this
+// cross-origin by design. GAS wraps its response in fn({...}) and we read it.
+function gasRequest(scriptUrl, payload) {
+  return new Promise((resolve, reject) => {
+    const cbName = 'gasCallback_' + Date.now();
+    const encoded = encodeURIComponent(JSON.stringify(payload));
+    const url = scriptUrl + '?callback=' + cbName + '&payload=' + encoded;
+
+    const timeout = setTimeout(() => {
+      cleanup();
+      reject(new Error('Timed out (60s). GAS may still be running — check Google Drive for created files.'));
+    }, 60000);
+
+    function cleanup() {
+      clearTimeout(timeout);
+      delete window[cbName];
+      const tag = document.getElementById('gasJsonpScript');
+      if (tag) tag.remove();
+    }
+
+    window[cbName] = function(data) {
+      cleanup();
+      if (data && data.error) reject(new Error(data.error));
+      else resolve(data);
+    };
+
+    const script = document.createElement('script');
+    script.id = 'gasJsonpScript';
+    script.src = url;
+    script.onerror = () => {
+      cleanup();
+      reject(new Error('Could not reach the script. Check your GAS URL and make sure Access is set to: Anyone.'));
+    };
+    document.head.appendChild(script);
+  });
+}
+
+// ─── MAIN RUN ─────────────────────────────────────────────────────────────────
+async function runTool() {
+  const t = TOOLS[currentTool];
+  const err = t.validate();
+  if (err) { toast(err, 'error'); return; }
+
+  const scriptUrl = localStorage.getItem('edu_scriptUrl');
+  const groqKey = localStorage.getItem('edu_groqKey');
+  if (!scriptUrl) { openSetup(); toast('Configure your Script URL first', 'error'); return; }
+  if (!groqKey) { openSetup(); toast('Configure your Groq API Key first', 'error'); return; }
+
+  const btn = $('submitBtn');
+  btn.classList.add('loading');
+  btn.disabled = true;
+  $('logWrap').innerHTML = '';
+  setStatus('running');
+  $('headerStatus').textContent = 'Running ' + t.name + '…';
+
+  addLog('Preparing payload…');
+  addLog('Sending to Google Apps Script via GET (CORS-safe)…');
+  addLog('Waiting for AI response — this takes 10–30 seconds…');
+
+  try {
+    const payload = { ...t.getData(), groqKey };
+    const data = await gasRequest(scriptUrl, payload);
+
+    if (data.error) throw new Error(data.error);
+
+    addLog('Response received!', 'active');
+    setStatus('done');
+    showResult(data);
+    $('headerStatus').textContent = t.name + ' complete ✓';
+    toast('Done! Check the Output panel.', 'success');
+  } catch(e) {
+    addLog('Error: ' + e.message, 'error');
+    setStatus('error');
+    $('resultBody').innerHTML = resultItem('❌', 'Error: ' + e.message);
+    $('headerStatus').textContent = 'Error — see log';
+    toast('Something went wrong. See log.', 'error');
+  } finally {
+    btn.classList.remove('loading');
+    btn.disabled = false;
+  }
+}
+
+// ─── TEST CONNECTION (JSONP ping) ────────────────────────────────────────────
+function testConnection() {
+  const url = $('scriptUrl').value.trim();
+  if (!url) { toast('Enter a Script URL first', 'error'); return; }
+  toast('Testing connection…');
+  // Use JSONP for the ping too — fetch() will fail same as tool calls
+  const cbName = 'pingCallback_' + Date.now();
+  const pingUrl = url + '?callback=' + cbName;
+  const timeout = setTimeout(() => {
+    delete window[cbName];
+    const t = document.getElementById('pingScript');
+    if (t) t.remove();
+    toast('Timed out — check the URL is correct', 'error');
+  }, 10000);
+  window[cbName] = function(d) {
+    clearTimeout(timeout);
+    delete window[cbName];
+    const t = document.getElementById('pingScript');
+    if (t) t.remove();
+    if (d && d.status === 'ok') {
+      toast('Connection successful! ✓', 'success');
+      saveConfig();
+    } else {
+      toast('Script reached but returned unexpected data', 'error');
+    }
+  };
+  const script = document.createElement('script');
+  script.id = 'pingScript';
+  script.src = pingUrl;
+  script.onerror = () => {
+    clearTimeout(timeout);
+    delete window[cbName];
+    script.remove();
+    toast('Cannot reach script — check the URL', 'error');
+  };
+  document.head.appendChild(script);
+}
+
+// ─── TOAST ────────────────────────────────────────────────────────────────────
+function toast(msg, type = '') {
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.textContent = msg;
+  $('toastContainer').appendChild(el);
+  setTimeout(() => el.remove(), 4000);
+}
+
+// ─── MODAL ────────────────────────────────────────────────────────────────────
+function openSetup() { $('setupModal').classList.remove('hidden'); }
+function closeSetup() { $('setupModal').classList.add('hidden'); }
+$('setupModal').addEventListener('click', e => { if (e.target === $('setupModal')) closeSetup(); });
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+loadConfig();
+renderTool();
+
+// Show setup on first visit
+if (!localStorage.getItem('edu_scriptUrl')) {
+  setTimeout(openSetup, 800);
+}
+</script>
+</body>
+</html>
